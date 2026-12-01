@@ -1,5 +1,7 @@
 # क्रिकेट 3D — Browser Cricket with Hindi Commentary
 
+**Play now: https://pranitkothari.github.io/cricket/**
+
 A 3D cricket game that runs in the browser, built with Three.js and TypeScript. You play a full limited-overs match against a computer opponent. Commentary is in Hindi.
 
 ## Run it
