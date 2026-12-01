@@ -99,27 +99,51 @@ export class Commentary {
     this.sayText(text, prio, excite);
   }
 
+  private queue: { text: string; prio: number; excite: number; at: number }[] = [];
+
   sayText(text: string, prio = 1, excite = 0) {
     if (!this.enabled) return;
     const now = performance.now();
     const busy = now < this.busyUntil;
-    if (busy && prio < this.curPrio) return;
-    if (busy && prio === 0) return;
+    if (busy) {
+      if (prio > this.curPrio && prio >= 2) { if (prio >= 3) this.queue.length = 0; this.speakNow(text, prio, excite); return; }
+      if (prio >= 2) { this.queue.push({ text, prio, excite, at: now }); if (this.queue.length > 3) this.queue.shift(); }
+      return;
+    }
+    this.speakNow(text, prio, excite);
+  }
+
+  private speakNow(text: string, prio: number, excite: number) {
+    const now = performance.now();
     this.onCaption(text);
-    this.busyUntil = now + 900 + text.length * 70;
+    this.busyUntil = now + 900 + text.length * 75;
     this.curPrio = prio;
-    if (!this.voiceOn || !('speechSynthesis' in window)) return;
-    if (busy || speechSynthesis.speaking) speechSynthesis.cancel();
+    if (!this.voiceOn || !this.voice || !('speechSynthesis' in window)) { this.scheduleNext(); return; }
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'hi-IN';
     if (this.voice) u.voice = this.voice;
-    u.rate = 1.0 + excite * 0.15;
-    u.pitch = 1.0 + excite * 0.25;
+    u.rate = 1.02 + excite * 0.14;
+    u.pitch = 1.0 + excite * 0.22;
     u.volume = 1;
-    u.onend = () => { this.busyUntil = 0; this.curPrio = 0; };
+    u.onend = () => { if (this.cur === u) { this.busyUntil = 0; this.curPrio = 0; this.next(); } };
+    this.cur = u;
     speechSynthesis.speak(u);
   }
+  private cur: SpeechSynthesisUtterance | null = null;
+  private nextTimer = 0;
+  private scheduleNext() {
+    clearTimeout(this.nextTimer);
+    this.nextTimer = window.setTimeout(() => { this.busyUntil = 0; this.curPrio = 0; this.next(); }, Math.max(0, this.busyUntil - performance.now()));
+  }
+  private next() {
+    const now = performance.now();
+    while (this.queue.length) {
+      const q = this.queue.shift()!;
+      if (now - q.at < 9000) { this.speakNow(q.text, q.prio, q.excite); return; }
+    }
+  }
 
-  stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); this.busyUntil = 0; }
+  stop() { this.queue.length = 0; this.cur = null; clearTimeout(this.nextTimer); if ('speechSynthesis' in window) speechSynthesis.cancel(); this.busyUntil = 0; this.curPrio = 0; }
 }
 export const commentary = new Commentary();

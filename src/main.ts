@@ -59,11 +59,9 @@ function startMatch(s: Setup, userBatsFirst: boolean, userWon: boolean) {
   inMatch = true;
   const winner = userWon ? s.user : s.opp;
   const batFirst = userBatsFirst ? s.user : s.opp;
-  commentary.say('welcome', { a: s.user.hi, b: s.opp.hi, overs: s.overs }, 3);
-  setTimeout(() => {
-    commentary.say('tossWin', { team: winner.hi }, 3);
-    setTimeout(() => commentary.say(winner === batFirst ? 'electBat' : 'electBowl', { team: winner.hi }, 3), 2200);
-  }, 5200);
+  commentary.say('welcome', { a: s.user.hi, b: s.opp.hi, overs: s.overs }, 2);
+  commentary.say('tossWin', { team: winner.hi }, 2);
+  commentary.say(winner === batFirst ? 'electBat' : 'electBowl', { team: winner.hi }, 2);
   if (input.isTouch) document.getElementById('touch')!.classList.remove('hidden');
   setTimeout(() => game.newMatch(s.user, s.opp, s.overs, s.diff, userBatsFirst), 300);
   game.onInningsEnd = () => {

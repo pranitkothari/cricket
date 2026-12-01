@@ -98,3 +98,21 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font
 #replay-tag { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(214,40,40,.92); padding: 6px 18px; border-radius: 6px; font-weight: 800; letter-spacing: 1px; font-size: 18px; animation: blink 1.2s infinite; }
 #replay-tag small { font-weight: 400; font-size: 12px; opacity: .85; }
 @keyframes blink { 50% { opacity: .65; } }
+@media (max-height: 520px) {
+  #score-box { left: 10px; top: 8px; transform: scale(.8); transform-origin: top left; }
+  #bat-box { display: none; }
+  #over-box { display: none; }
+  #hint { display: none; }
+  #speed-box { top: 8px; right: 60px; font-size: 16px; }
+  #pause-btn { top: 8px; right: 10px; width: 38px; height: 38px; }
+  #caption { bottom: 8px; font-size: 15px; max-width: 46vw; padding: 6px 24px; }
+  #banner { font-size: 56px; }
+  .touch-pad { left: 10px; bottom: 10px; grid-template-columns: repeat(3, 50px); gap: 4px; }
+  .tp-btn { width: 50px; height: 50px; font-size: 20px; }
+  .touch-acts { right: 10px; bottom: 10px; grid-template-columns: repeat(2, 72px); gap: 8px; }
+  .ta-btn { height: 50px; font-size: 16px; } .ta-btn.big { height: 66px; }
+  #bowl-panel { bottom: 8px; padding: 6px 8px; transform: translateX(-50%) scale(.85); transform-origin: bottom center; }
+  #meter { bottom: 90px; width: 280px; }
+  .panel { padding: 16px 20px; }
+  .panel h1 { font-size: 32px; }
+}
